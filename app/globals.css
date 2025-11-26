@@ -1,14 +1,377 @@
-* {
+/* ============ TrendAgency Global Styles ============ */
+
+/* Renk paleti (PDF'teki renkler) */
+:root {
+  --ta-navy:   #3F3D6F; /* ana koyu renk */
+  --ta-gold:   #D1BA7D; /* vurgu / buton kenarı */
+  --ta-cream:  #F9ECDC; /* arka plan */
+  --ta-teal:   #0E584B; /* pozitif / onay */
+  --ta-orange: #D46A4A; /* uyarı / stop */
+  --ta-text:   #111827;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
 body {
+  padding: 0;
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #e5e7eb;
-  color: #111827;
 }
 
-input, select, button {
+/* Genel body stili */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #ffffff 0%, var(--ta-cream) 40%, #f5f5ff 100%);
+  color: var(--ta-text);
+}
+
+/* Form elemanları */
+input,
+select,
+button {
   font: inherit;
+}
+
+/* ============ Tailwind benzeri utility sınıflar ============ */
+/* Bu projede zaten className olarak kullanıyorduk, burada gerçek stile dönüştürüyoruz. */
+
+/* Layout */
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.max-w-4xl {
+  max-width: 72rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Arka plan / renkler */
+.bg-slate-100 {
+  /* açık arka planı markaya göre krem yapıyoruz */
+  background-color: var(--ta-cream);
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.bg-slate-50 {
+  background-color: #f8fafc;
+}
+
+.bg-slate-800 {
+  background-color: var(--ta-navy);
+  color: #ffffff;
+}
+
+.bg-blue-600 {
+  background-color: var(--ta-navy); /* ana buton: koyu mor */
+  color: #ffffff;
+}
+
+.bg-green-600 {
+  background-color: var(--ta-teal);
+  color: #ffffff;
+}
+
+.bg-red-600 {
+  background-color: var(--ta-orange);
+  color: #ffffff;
+}
+
+/* Metin renkleri */
+.text-slate-900 {
+  color: var(--ta-text);
+}
+
+.text-slate-700 {
+  color: #374151;
+}
+
+.text-slate-600 {
+  color: #4b5563;
+}
+
+.text-slate-500 {
+  color: #6b7280;
+}
+
+.text-green-600 {
+  color: var(--ta-teal);
+}
+
+.text-amber-600 {
+  color: #d97706;
+}
+
+.text-red-600 {
+  color: #dc2626;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+/* Font ölçüleri */
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* Font ağırlıkları */
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+/* Margin / padding */
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Flex / grid */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+/* space-y utilities (üst üste bloklar arası boşluk) */
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-y-8 > * + * {
+  margin-top: 2rem;
+}
+
+/* Border / radius / shadow */
+.border {
+  border: 1px solid #e5e7eb;
+}
+
+.border-b {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.border-slate-300 {
+  border-color: #d1d5db;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.shadow {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.shadow-md {
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* Tablo stilleri */
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Link / button style */
+button,
+a {
+  cursor: pointer;
+}
+
+/* Disabled opacity (Tailwind benzeri) */
+.disabled\:opacity-70:disabled {
+  opacity: 0.7;
+}
+
+/* ---- Ek küçük dokunuşlar ---- */
+
+/* Dashboard / admin kartları daha “kurumsal” dursun diye */
+.bg-white.rounded-xl.shadow,
+.bg-white.rounded-xl.shadow-md {
+  border: 1px solid rgba(209, 186, 125, 0.3); /* altın çerçeve */
+}
+
+/* Header başlıklarının altına ince çizgi */
+header h1 {
+  position: relative;
+}
+
+header h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 3rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ta-gold), var(--ta-navy));
+}
+
+/* Admin view’de küçük helper metinler */
+.text-slate-500 {
+  color: #6b7280;
+}
+
+/* Link butonu (Admin view linki vs.) */
+a.text-sm.bg-slate-800 {
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Start / Stop butonlarının hover’ları */
+button.bg-green-600:hover {
+  filter: brightness(1.05);
+}
+
+button.bg-red-600:hover {
+  filter: brightness(1.05);
+}
+
+button.bg-blue-600:hover {
+  filter: brightness(1.05);
+}
+
+button.bg-slate-800:hover {
+  filter: brightness(1.05);
 }
